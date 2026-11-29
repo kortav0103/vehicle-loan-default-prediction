@@ -46,12 +46,12 @@ To evaluate how engineered features transfer to future contracts and how random 
     \toprule
     \multicolumn{7}{@{}l}{\textbf{Panel A: Feature Tier Ablation on Locked OOT Test (ROC-AUC, $N = 50{,}653$)}} \\
     \midrule
-    \textbf{Tier} & \textbf{Feature Additions} & \textbf{\texttt{LR}} & \textbf{\texttt{LGBM}} & \textbf{\texttt{XGB}} & \textbf{Avg.\ Gain vs.\ \texttt{F0}} & \\
+    \textbf{Tier} & \textbf{Feature Additions} & \textbf{\texttt{LR}} & \textbf{\texttt{LGBM}} & \textbf{\texttt{XGB}} & \multicolumn{2}{c}{\textbf{Avg.\ Gain vs.\ \texttt{F0}}} \\
     \midrule
-    \texttt{F0} & Cleaned raw + 3 parsed fields & $0.6319$ & $0.6483$ & $0.6478$ & --- & \\
-    \texttt{F1} & $+$29 domain ratios \& bureau split & $0.6345$ & $0.6506$ & $0.6500$ & $+0.0023$ & \\
-    \textbf{\texttt{F2\_safe}} & \textbf{$+$ \texttt{branch}, \texttt{supplier}, \texttt{pincode}} & $\mathbf{0.6525}$ & $\mathbf{0.6621}$ & $\mathbf{0.6620}$ & $\mathbf{+0.0162}$ & \\
-    \texttt{F2\_plus\_emp} & $+$ \texttt{Employee\_code\_ID} & $0.6543$ & $0.6636$ & $0.6635$ & $+0.0178$ & \\
+    \texttt{F0} & Cleaned raw + 3 parsed fields & $0.6319$ & $0.6483$ & $0.6478$ & \multicolumn{2}{c}{---} \\
+    \texttt{F1} & $+$29 domain ratios \& bureau split & $0.6345$ & $0.6506$ & $0.6500$ & \multicolumn{2}{c}{$+0.0023$} \\
+    \textbf{\texttt{F2\_safe}} & \textbf{$+$ \texttt{branch}, \texttt{supplier}, \texttt{pincode}} & $\mathbf{0.6525}$ & $\mathbf{0.6621}$ & $\mathbf{0.6620}$ & \multicolumn{2}{c}{$\mathbf{+0.0162}$} \\
+    \texttt{F2\_plus\_emp} & $+$ \texttt{Employee\_code\_ID} & $0.6543$ & $0.6636$ & $0.6635$ & \multicolumn{2}{c}{$+0.0177$} \\
     \midrule
     \multicolumn{7}{@{}l}{\textbf{Panel B: Stratified Random 80/20 vs.\ Locked OOT Validation on \texttt{F2\_safe}}} \\
     \midrule
@@ -72,7 +72,7 @@ To evaluate how engineered features transfer to future contracts and how random 
   \label{fig:rq3_split}
 \end{figure}
 
-In Panel~A, domain financial engineering (\texttt{F0 -> F1}) delivers steady gains across all models ($+0.0021\text{--}+0.0026$ AUC), confirming the value of isolating non-scored bureau codes ($<300$) and adding leverage ratios. Introducing fold-safe OOF target encoding for dealer, branch, and postal channels (\texttt{F1 -> F2\_safe}) yields the largest leap ($+0.0115\text{--}+0.0180$ AUC) despite entity cold-start rates of $0.00\%$ on \texttt{branch\_id}, $0.80\%$ on \texttt{supplier\_id}, and $0.85\%$ on \texttt{Current\_pincode\_ID}. Adding \texttt{Employee\_code\_ID} (\texttt{F2\_plus\_emp}) adds $+0.0015$ short-term AUC over the 9-day October test window, yet suffers the highest unseen cold-start rate ($0.99\%$) and staff-turnover sensitivity, making \texttt{F2\_safe} safer for deployment.
+In Panel~A, domain financial engineering (\texttt{F0 -> F1}) delivers steady gains across all models ($+0.0021$ to $+0.0026$ AUC), confirming the value of isolating non-scored bureau codes ($<300$) and adding leverage ratios. Introducing fold-safe OOF target encoding for dealer, branch, and postal channels (\texttt{F1 -> F2\_safe}) yields the largest leap ($+0.0115$ to $+0.0180$ AUC) despite entity cold-start rates of $0.00\%$ on \texttt{branch\_id}, $0.80\%$ on \texttt{supplier\_id}, and $0.85\%$ on \texttt{Current\_pincode\_ID}. Adding \texttt{Employee\_code\_ID} (\texttt{F2\_plus\_emp}) adds $+0.0015$ short-term AUC over the 9-day October test window, yet suffers the highest unseen cold-start rate ($0.99\%$) and staff-turnover sensitivity, making \texttt{F2\_safe} safer for deployment.
 
 Panel~B exposes two critical validation traps in standard random splitting. First, 80/20 Stratified Random evaluation artificially inflates ROC-AUC by $+0.0091$ to $+0.0106$ because uniform sampling shares same-day promotional cohorts and dealer clusters across train and test. Second, Random splitting reports nearly perfect probability calibration for LightGBM ($\text{ECE} = 0.0016$), hiding a $30$-fold ECE jump ($0.0491$) when default prevalence climbs from $20.63\%$ to $25.59\%$. As Figure~\ref{fig:rq3_split} (right) shows, every model's OOT reliability curve shifts parallel and roughly $5\text{ percentage points}$ above the diagonal, underscoring the need for temporal testing and periodic base-rate recalibration.
 
@@ -91,12 +91,12 @@ Table~\ref{tab:imbalance_thresh} evaluates six fold-isolated class-imbalance tre
     \midrule
     \textbf{Strategy} & \textbf{Train $N$} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{Brier} & \textbf{ECE} & \textbf{Fit (s)} \\
     \midrule
-    \textbf{\texttt{natural} ($\text{weight}=1.0$)} & $182{,}501$ & $0.6621$ & $0.3910$ & $\mathbf{0.1810}$ & $0.0491$ & $10.2$ \\
-    \texttt{mild\_weight\_2.0} & $182{,}501$ & $\mathbf{0.6623}$ & $\mathbf{0.3912}$ & $0.1845$ & $0.0729$ & $10.7$ \\
-    \texttt{class\_weight} ($\approx 3.85$) & $182{,}501$ & $0.6620$ & $0.3909$ & $0.2257$ & $\mathbf{0.2111}$ & $10.0$ \\
-    \texttt{RUS 0.5} & $112{,}947$ & $0.6613$ & $0.3897$ & $0.1839$ & $0.0676$ & $\mathbf{7.3}$ \\
-    \texttt{SMOTE 0.5} & $217{,}278$ & $0.6446$ & $0.3612$ & $0.1843$ & $0.0372$ & $18.1$ \\
-    \texttt{SMOTE 1.0} & $289{,}704$ & $0.6252$ & $0.3453$ & $0.2013$ & $0.0977$ & $22.3$ \\
+    \textbf{\texttt{natural} ($\text{weight}=1.0$)} & $182{,}501$ & $0.6621$ & $0.3910$ & $\mathbf{0.1810}$ & $0.0491$ & $10.9$ \\
+    \texttt{mild\_weight\_2.0} & $182{,}501$ & $\mathbf{0.6623}$ & $\mathbf{0.3912}$ & $0.1845$ & $0.0729$ & $10.2$ \\
+    \texttt{class\_weight} ($\approx 3.85$) & $182{,}501$ & $0.6620$ & $0.3909$ & $0.2257$ & $0.2111$ & $10.3$ \\
+    \texttt{RUS 0.5} & $112{,}947$ & $0.6613$ & $0.3897$ & $0.1839$ & $0.0676$ & $\mathbf{7.9}$ \\
+    \texttt{SMOTE 0.5} & $217{,}278$ & $0.6446$ & $0.3612$ & $0.1843$ & $0.0372$ & $18.2$ \\
+    \texttt{SMOTE 1.0} & $289{,}704$ & $0.6252$ & $0.3453$ & $0.2013$ & $0.0977$ & $21.9$ \\
     \midrule
     \multicolumn{7}{@{}l}{\textbf{Panel B: Transfer of Pre-Frozen Operating Thresholds onto Locked OOT Test}} \\
     \midrule
@@ -127,7 +127,7 @@ Table~\ref{tab:imbalance_thresh} evaluates six fold-isolated class-imbalance tre
 
 Three practical lessons emerge clearly. First, \textbf{strictly fold-isolated SMOTE actively harms GBDTs}: at ratio $1.0$, \texttt{SMOTE} drops LightGBM OOT ROC-AUC by $-0.0369$ ($0.6621 \to 0.6252$) and PR-AUC by $-0.0456$. This happens because linear Euclidean interpolation across a $123$-column matrix containing dozens of binary KYC flags and one-hot categories creates unrealistic fractional synthetic points between $0$ and $1$, causing trees to overfit artificial split boundaries. Notably, \texttt{SMOTE 0.5} exhibits a lower raw OOT ECE ($0.0372$) than \texttt{natural} ($0.0491$) only because SMOTE's upward probability inflation (Dev ECE $0.0866$ vs.\ $0.0017$ for \texttt{natural}) accidentally cancels part of the $+4.96\text{ percentage-point}$ late-October prior shift, while still degrading ROC-AUC ($-0.0175$) and Brier score ($0.1843$ vs.\ $0.1810$). Second, heavy balanced weighting (\texttt{class\_weight}) does not improve ROC-AUC ($0.6620$) while quadrupling calibration error ($\text{ECE} = 0.2111$), confirming~\cite{goorbergh2022}: training on natural priors achieves the best Brier score ($0.1810$) without distorting risk scores.
 
-Third, \textbf{threshold tuning dramatically cuts financial loss}. Relying on the standard cutoff $\tau = 0.500$ flags only $0.64\%$ of loans, misses $98.6\%$ of all defaults, and incurs $13.12\%$ principal-weighted loss. Lowering the cutoff to Bayesian cost-aligned levels cuts expected loss nearly in half ($7.13\%$ at $\tau = 0.167$, capturing $75.6\%$ of defaults; $8.78\%$ at $\tau = 0.250$ while retaining $68.6\%$ direct approvals), with OOT flagging volumes matching Development forecasts within $\pm 0.36\text{ percentage points}$. Risk ranking across predicted probability deciles is strictly monotonic: observed OOT default rates rise $5.04\times$ from $9.36\%$ in the safest decile (\texttt{D1}) to $47.21\%$ in the highest-risk decile (\texttt{D10}).
+Third, \textbf{threshold tuning dramatically cuts financial loss}. Relying on the standard cutoff $\tau = 0.500$ flags only $0.64\%$ of loans, misses $98.6\%$ of all defaults, and incurs $13.12\%$ principal-weighted loss. Lowering the cutoff to Bayesian cost-aligned levels cuts expected loss nearly in half ($7.13\%$ at $\tau = 0.167$, capturing $75.6\%$ of defaults; $8.78\%$ at $\tau = 0.250$ while retaining $68.6\%$ direct approvals), with OOT flagging volumes matching Development forecasts within $\pm 0.36\text{ percentage points}$. Risk ranking across predicted probability deciles is strictly monotonic: observed OOT default rates rise $5.05\times$ from $9.36\%$ in the safest decile (\texttt{D1}) to $47.21\%$ in the highest-risk decile (\texttt{D10}).
 
 \subsection{Model Explainability (SHAP) and Practical Policy}
 To verify how predictions are generated and audit model fairness, Figure~\ref{fig:shap_global} presents global TreeSHAP feature attributions on unseen Development Fold~4, while Figure~\ref{fig:shap_cases} tracks feature rank stability onto the Locked OOT Test cohort alongside four concrete loan decisions. Exact LightGBM TreeSHAP log-odds additivity holds to floating-point machine precision (error $1.47\times 10^{-14}$ on OOT Test), and global importance rankings are remarkably consistent both across GBDT architectures (\texttt{LightGBM} vs.\ \texttt{XGBoost} Spearman $\rho = 0.974$) and across time (Development vs.\ OOT Test $\rho = 0.973$). Note that SHAP values reflect predictive correlations learned from historical contracts rather than causal effects.

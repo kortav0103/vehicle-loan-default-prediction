@@ -37,7 +37,7 @@ This project uses the L\&T Financial Services (LTFS) Vehicle Loan Default Predic
   \end{tabularx}
 \end{table}
 
-Univariate screening across all raw attributes confirmed no target leakage in individual features (highest single-feature ROC-AUC $\le 0.569$ for \texttt{ltv}), and bureau records almost never match the new vehicle loan ($0.0013\%$ overlap), verifying that credit histories strictly precede the current application.
+Univariate screening across all raw attributes confirmed no target leakage in individual features (highest single-feature ROC-AUC $= 0.5694$ for \texttt{ltv}), and bureau records almost never match the new vehicle loan ($0.0013\%$ overlap), verifying that credit histories strictly precede the current application.
 
 To prevent any exploratory bias from leaking into test evaluation, all distribution plots were generated solely on the Development partition (\texttt{2018-08-01} to \texttt{2018-10-22}, $N = 182{,}501$, default rate $20.63\%$), keeping the late-October test window (\texttt{2018-10-23} to \texttt{2018-10-31}, $N = 50{,}653$, $25.59\%$ default rate) sealed. Figure~\ref{fig:eda_target} highlights clear temporal non-stationarity: monthly portfolio default rates shift from $21.57\%$ in August ($68{,}002$ loans) down to $19.19\%$ in September ($66{,}788$ loans) before rising to $23.51\%$ across October ($98{,}364$ loans) and jumping to $25.59\%$ during the final festival-week wave (peaking at $29.65\%$ on October 31).
 
@@ -48,7 +48,7 @@ To prevent any exploratory bias from leaking into test evaluation, all distribut
   \label{fig:eda_target}
 \end{figure}
 
-Figure~\ref{fig:eda_bureau} demonstrates why the raw \texttt{PERFORM\_CNS.SCORE} field cannot be treated as a single continuous number. More than half of borrowers hold special status codes below $300$, whose default risk varies by reason code---from $17.6\%$ in Development ($18.6\%$ full corpus) for stale/inactive histories up to $24.1\%$ Dev ($25.6\%$ full corpus) for insufficient-history flags. Conversely, among scored borrowers ($300\text{--}890$), default risk exhibits a broadly upward trend across alphabetical risk grades \texttt{A}--\texttt{M}---rising from $12.0\%\text{--}16.5\%$ in Development ($13.1\%\text{--}17.3\%$ full corpus) for tiers \texttt{A}--\texttt{D} to $29.3\%$ Dev ($30.5\%$ full corpus) in tier \texttt{M}, with minor local inversions at grades \texttt{B}, \texttt{D}, and \texttt{J}.
+Figure~\ref{fig:eda_bureau} demonstrates why the raw \texttt{PERFORM\_CNS.SCORE} field cannot be treated as a single continuous number. More than half of borrowers hold special status codes below $300$, whose default risk varies by reason code---from $17.6\%$ in Development ($18.6\%$ full corpus) for stale/inactive histories up to $24.1\%$ Dev ($25.6\%$ full corpus) for insufficient-history flags. Conversely, among scored borrowers ($300\text{--}890$), default risk exhibits a broadly upward trend across alphabetical risk grades \texttt{A}--\texttt{M}---rising from $12.0\%\text{--}16.5\%$ in Development ($13.1\%\text{--}17.3\%$ full corpus) for tiers \texttt{A}--\texttt{D} to $29.5\%$ Dev ($30.5\%$ full corpus) in tier \texttt{M}, with minor local inversions at grades \texttt{B}, \texttt{D}, and \texttt{J}.
 
 \begin{figure}[htbp]
   \centering

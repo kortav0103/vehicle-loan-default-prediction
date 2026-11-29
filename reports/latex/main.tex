@@ -66,45 +66,39 @@
 \begin{titlepage}
   \thispagestyle{empty}
   \centering
-  {\large\bfseries VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY\par}
-  \vspace{4pt}
-  {\large\bfseries HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\par}
-  \vspace{4pt}
-  {\normalsize\bfseries FACULTY OF COMPUTER SCIENCE AND ENGINEERING\par}
-  \vspace{6pt}
-  \rule{0.25\textwidth}{0.6pt}\par
-
-  \vspace{1.2cm}
-  \includegraphics[width=3.8cm]{figures/hcmut_logo.png}\par
-  \vspace{1.2cm}
-
-  \rule{\textwidth}{0.8pt}\par
-  \vspace{12pt}
-  {\Large\bfseries COURSE PROJECT REPORT\par}
-  \vspace{10pt}
-  \rule{\textwidth}{0.8pt}\par
+  {\normalsize VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY\par}
+  \vspace{3pt}
+  {\normalsize HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\par}
+  \vspace{3pt}
+  {\normalsize FACULTY OF COMPUTER SCIENCE AND ENGINEERING\par}
 
   \vspace{0.9cm}
+  \includegraphics[width=4.0cm]{figures/hcmut_logo.png}\par
+  \vspace{1.0cm}
+
   {\large\bfseries Programming for Artificial Intelligence and Data Science (CO3135)\par}
-  \vspace{4pt}
-  {\normalsize Class: \texttt{CLC\_HK261 [CC01]}\par}
-  \vspace{16pt}
-  {\LARGE\bfseries Vehicle Loan Default Prediction:\\An Empirical Machine Learning Study\par}
+  \vspace{0.55cm}
 
-  \vspace{1.5cm}
-  {\normalsize \textbf{Lecturer:} \quad Trần Huy\par}
+  \noindent\rule{\textwidth}{0.6pt}\par
   \vspace{0.9cm}
 
-  \begin{tabular}{||l|c||}
-    \hline\hline
-    \multicolumn{1}{||c|}{\textbf{Student Name}} & \textbf{Student ID} \\
-    \hline\hline
-    Dương Đăng Khoa & 2352551 \\
-    \hline\hline
-  \end{tabular}
+  {\Large\bfseries Course Project Report\par}
+  \vspace{0.6cm}
+  {\fontsize{20}{26}\selectfont\bfseries Vehicle Loan Default Prediction:\\An Empirical Machine Learning Study\par}
+  \vspace{0.9cm}
+
+  \noindent\rule{\textwidth}{0.6pt}\par
+  \vspace{1.0cm}
+
+  {\normalsize
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{r@{\hspace{1.2em}}l@{\hspace{1.5em}}l}
+    Lecturer: & Trần Huy & \\
+    Student: & Dương Đăng Khoa & 2352551 \\
+  \end{tabular}\par}
 
   \vfill
-  {\normalsize Ho Chi Minh City, November 2026\par}
+  {\normalsize HO CHI MINH CITY, NOVEMBER 2026\par}
 \end{titlepage}
 
 % ==============================================================================
@@ -120,11 +114,13 @@ Predicting First Payment Default (FPD) in emerging-market vehicle financing is c
 
 \tableofcontents
 \clearpage
-\listoffigures
+\phantomsection
 \addcontentsline{toc}{section}{List of Figures}
-\vspace{1em}
-\listoftables
+\listoffigures
+\clearpage
+\phantomsection
 \addcontentsline{toc}{section}{List of Tables}
+\listoftables
 \clearpage
 
 % ==============================================================================

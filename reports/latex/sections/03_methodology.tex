@@ -2,7 +2,7 @@
 \label{sec:methodology}
 
 \subsection{Pipeline Overview and Data-Splitting Strategy}
-To guarantee reproducible, leakage-free comparisons, the entire workflow operates under a unified random seed ($\text{seed} = 42$) and strict partition isolation. All preprocessing statistics, target encodings, hyperparameter searches, calibration curves, and operating cutoffs are derived exclusively from the Development set and frozen prior to single-pass evaluation on the unseen Test set. Figure~\ref{fig:pipeline} illustrates the six-stage pipeline.
+To guarantee reproducible, leakage-free comparisons, the entire workflow operates under a unified random seed ($\text{seed} = 42$) and strict partition isolation. All preprocessing statistics, target encodings, hyperparameter searches, and operating cutoffs are derived exclusively from the Development set and frozen prior to single-pass evaluation on the unseen Test set. Figure~\ref{fig:pipeline} illustrates the six-stage pipeline.
 
 \begin{figure}[htbp]
   \centering
