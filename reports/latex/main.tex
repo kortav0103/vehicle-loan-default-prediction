@@ -94,7 +94,7 @@
   \renewcommand{\arraystretch}{1.35}
   \begin{tabular}{r@{\hspace{1.2em}}l@{\hspace{1.5em}}l}
     Lecturer: & Trần Huy & \\
-    Student: & Dương Đăng Khoa & 2352551 \\
+    Group 9: & Dương Đăng Khoa & 2352551 \\
   \end{tabular}\par}
 
   \vfill
@@ -110,6 +110,9 @@
 \section*{Abstract}
 \addcontentsline{toc}{section}{Abstract}
 Predicting First Payment Default (FPD) in emerging-market vehicle financing is challenging because over half of applicants lack a numerical credit bureau score ($55.66\%$), default prevalence shifts sharply over time, and misclassification costs are strongly asymmetric. This project designs and evaluates an end-to-end, leakage-free machine learning pipeline on $233{,}154$ labeled L\&T Financial Services (LTFS) vehicle loan contracts disbursed between August and October 2018. Using a date-clean Out-of-Time (OOT) split (Development $N = 182{,}501$ through October 22, default rate $20.63\%$; Locked OOT Test $N = 50{,}653$ from October 23--31, default rate $25.59\%$), we benchmark six models spanning linear, tree-based, gradient-boosted, and neural paradigms (\texttt{LogisticRegression}, \texttt{DecisionTree}, \texttt{RandomForest}, \texttt{XGBoost}, \texttt{LightGBM}, and \texttt{MLP}) across four nested feature-engineering tiers, fold-isolated Out-of-Fold Empirical-Bayes target encoding, Optuna hyperparameter optimization, six class-imbalance treatments, cost-sensitive decision thresholding, and TreeSHAP explainability. On the Locked OOT Test cohort, tuned \texttt{LightGBM} ($\text{ROC-AUC} = 0.6621$, $\text{PR-AUC} = 0.3910$) and \texttt{XGBoost} ($\text{ROC-AUC} = 0.6620$, $\text{PR-AUC} = 0.3907$) lead all models, clearly outperforming \texttt{RandomForest} ($0.6554$), \texttt{LogisticRegression} ($0.6525$), the \texttt{MLP} baseline ($0.6525$), and \texttt{DecisionTree} ($0.6270$). Comparative testing reveals that standard 80/20 random splitting inflates ROC-AUC by $+0.0091$ to $+0.0106$ and hides a $30$-fold increase in calibration error ($\text{ECE } 0.0016 \to 0.0491$) under temporal prior shift. Finally, fold-isolated \texttt{SMOTE} degrades \texttt{LightGBM} OOT ROC-AUC to $0.6252$, whereas retaining natural class priors with a Bayesian $5{:}1$ cost threshold ($\tau = 0.167$) reduces principal-weighted portfolio loss from $13.12\%$ (at $\tau = 0.50$) to $7.13\%$ while maintaining stable TreeSHAP attributions ($\rho = 0.973$ from Development to OOT Test).
+
+\vspace{0.6em}
+\noindent\textbf{Source Code:} The complete reproducible pipeline, notebooks, and experimental artifacts are available at \url{https://github.com/kortav0103/vehicle-loan-default-prediction}.
 \clearpage
 
 \tableofcontents
